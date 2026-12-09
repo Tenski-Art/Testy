@@ -14,7 +14,10 @@
       if (active && focus) tab.focus();
     });
     panels.forEach((p) => { p.hidden = p.id !== `panel-${name}`; });
-    if (updateHash && location.hash !== `#${name}`) history.replaceState(null, '', `#${name}`);
+    if (updateHash && location.hash !== `#${name}`) {
+      // w piaskownicy (np. podgląd artefaktu) zapis adresu może być zabroniony: to tylko wygoda
+      try { history.replaceState(null, '', `#${name}`); } catch (_) { /* pomijamy */ }
+    }
   }
 
   tabs.forEach((tab, i) => {
