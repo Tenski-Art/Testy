@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Design Tools</title>
+  <meta name="description" content="Małe narzędzia do designu: gradienty CSS, cienie, kontrast WCAG i palety kolorów.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>Mini Design Tools</h1>
+    </div>
+    <p class="tagline">Cztery małe narzędzia do CSS i kolorów. Działają w przeglądarce, bez instalacji.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Narzędzia">
+    <button class="tab" role="tab" id="tab-gradient" data-tab="gradient" aria-controls="panel-gradient">Gradient</button>
+    <button class="tab" role="tab" id="tab-shadow" data-tab="shadow" aria-controls="panel-shadow">Cień</button>
+    <button class="tab" role="tab" id="tab-contrast" data-tab="contrast" aria-controls="panel-contrast">Kontrast</button>
+    <button class="tab" role="tab" id="tab-palette" data-tab="palette" aria-controls="panel-palette">Paleta</button>
+  </nav>
+
+  <main>
+    <section class="panel" role="tabpanel" id="panel-gradient" aria-labelledby="tab-gradient" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-shadow" aria-labelledby="tab-shadow" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-contrast" aria-labelledby="tab-contrast" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-palette" aria-labelledby="tab-palette" hidden></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/gradient.js"></script>
+  <script src="js/shadow.js"></script>
+  <script src="js/contrast.js"></script>
+  <script src="js/palette.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
